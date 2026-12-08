@@ -1,43 +1,41 @@
-# C# Calculator Application
+# Calculator with SQL Server History
 
-## Description
+A macOS desktop calculator written in C# (Xamarin.Mac) that saves every calculation to a Microsoft SQL Server database.
 
-This is a GUI-based calculator application built using C# on Visual Studio for Mac. The calculator supports standard arithmetic operations (Addition, Subtraction, Multiplication, Division), as well as additional functionalities such as calculating squares and square roots. It is integrated with a Microsoft SQL Server database named 'CalculatorDB' for storing and retrieving calculation results.
+## Operations
+| Panel | Inputs | Operations | Saved to |
+|---|---|---|---|
+| Two numbers | two | add, subtract, multiply, divide | `Addition_Table`, `Subtraction_Table`, `Multiplication_Table`, `Division_Table` |
+| One number | one | square, square root | `Square_Table`, `SquareRoot_Table` |
 
-## Features
+The app only inserts records. `ConnectAndQuery()` shows how to read them back but is not called.
 
-- Addition
-- Subtraction
-- Multiplication
-- Division
-- Square
-- Square Root
+## Setup
+**Requirements:** macOS 10.14+, Visual Studio for Mac with Xamarin.Mac, and SQL Server.
 
-## Technologies Used
+> Visual Studio for Mac and Xamarin have been retired by Microsoft, so building this may need an older toolchain.
 
-- C# for application logic and GUI design
-- Visual Studio for Mac as the Integrated Development Environment (IDE)
-- Microsoft SQL Server Management Studio (SSMS) for database management
+1. Create the database. The repository has no schema file; this matches the queries in the code:
+```sql
+CREATE DATABASE CalculatorDB;
+GO
+USE CalculatorDB;
+CREATE TABLE Addition_Table       (Operand1 FLOAT, Operand2 FLOAT, Result NVARCHAR(50));
+CREATE TABLE Subtraction_Table    (Operand1 FLOAT, Operand2 FLOAT, Result NVARCHAR(50));
+CREATE TABLE Multiplication_Table (Operand1 FLOAT, Operand2 FLOAT, Result NVARCHAR(50));
+CREATE TABLE Division_Table       (Operand1 FLOAT, Operand2 FLOAT, Result NVARCHAR(50));
+CREATE TABLE Square_Table         (Operand FLOAT, Result NVARCHAR(50));
+CREATE TABLE SquareRoot_Table     (Operand FLOAT, Result NVARCHAR(50));
+```
+2. Set your own server and credentials in the `connectionString` field of `ViewController.cs`.
+3. Open `CaluclatorAssignment.sln`, build and run.
 
-## Database Setup
+## Layout
+| Path | Contents |
+|---|---|
+| `CaluclatorAssignment/ViewController.cs` | Calculation and database logic |
+| `CaluclatorAssignment/Main.storyboard` | User interface |
+| `CaluclatorAssignment/Main.cs`, `AppDelegate.cs` | App startup |
+| `CaluclatorAssignment/bin`, `obj`, `packages/` | Committed build output and the `System.Data.SqlClient` 4.8.6 package |
 
-1. Create a database named 'CalculatorDB' in Microsoft SQL Server.
-2. Set up tables for each operation (e.g., Addition_table) with appropriate columns to store input values and results.
-
-## CRUD Operations
-
-The application implements CRUD operations to interact with the 'CalculatorDB':
-- **Create**: Store calculation results into respective tables.
-- **Read**: Retrieve stored calculation results from tables.
-- **Update**: Modify existing records if needed (optional).
-- **Delete**: Remove records from tables (optional).
-
-## Usage
-
-1. Open the project in Visual Studio for Mac.
-2. Build and run the application.
-3. Perform calculations using the GUI.
-4. Results will be stored in 'CalculatorDB' and can be retrieved as needed.
-
-
-
+Inputs must be numbers; non-numeric text is not handled.
